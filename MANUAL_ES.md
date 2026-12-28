@@ -65,20 +65,20 @@ Arriba eliges **Lista** o **Agenda**.
 
 ## 5. Pasar pedidos al otro equipo (copia 2)
 
-No necesita internet. El número rojo sobre **Enviar / recibir** dice cuántos pedidos todavía no tienen copia en el otro equipo.
+Todo se hace dentro de la app, sin internet y sin buscar archivos. El número rojo sobre **Enviar / recibir** dice cuántos pedidos todavía no tienen copia en el otro equipo.
 
-**Enviar**
-1. Toca **Enviar / recibir → Enviar al otro equipo**.
-2. En la tablet elige **Quick Share** o **Bluetooth** y el otro equipo. En el computador el archivo queda en *Descargas*: pásalo por USB, Bluetooth o Quick Share.
+**Antes**: los dos equipos deben estar en la **misma red Wi‑Fi** (la del local, aunque no tenga internet), o uno comparte su **zona Wi‑Fi** (o el **anclaje por Bluetooth**) y el otro se conecta a ella.
 
-**Recibir** (en el otro equipo)
-- **Lo más fácil en la tablet**: abre el archivo `palace-pedidos-….zip` que llegó (desde la notificación o desde *Archivos → Descargas*), toca **Compartir** y elige **The Palace Agenda**. Se recibe solo.
-- O abre la app → **Enviar / recibir → Recibir del otro equipo** y elige el archivo.
-- En el computador también puedes **arrastrar el archivo** a la ventana de la app.
+**Conectar**
+1. En el primer equipo: **Enviar / recibir → Mostrar código**. Aparece un código QR.
+2. En el otro equipo: **Enviar / recibir → Escanear código** y apunta la cámara al código del primero. Ahora este muestra su propio código.
+3. En el primer equipo toca **Ya lo escaneó: leer su respuesta** y apunta la cámara al código del otro.
 
-**Responder**: al recibir, la app muestra qué llegó y el botón **Responder al otro equipo**. Tócalo y envía ese archivo de vuelta: así el primer equipo confirma su copia 2 y recibe tus cambios. Cuando el número rojo desaparece, todo está copiado en los dos equipos.
+Los equipos se conectan y se pasan los pedidos **en los dos sentidos**, con fotos, y confirman la copia 2. Al final los dos muestran **Listo: los dos equipos están al día** con lo que se envió y recibió. Deja la app abierta en los dos hasta que termine.
 
-Si un pedido se cambió en los dos equipos, gana el cambio más reciente. Los pedidos eliminados también se eliminan en el otro equipo. En *Más opciones* puedes cambiar el nombre de este equipo o enviar todos los pedidos.
+Si no conecta: revisa que estén en la misma red y vuelve a intentar. Si un equipo no tiene cámara o no hay red Wi‑Fi, usa **Más opciones → Enviar como archivo** (por Bluetooth, Quick Share o USB) y en el otro **Recibir archivo**; en la tablet también puedes abrir el archivo que llegó y **Compartir → The Palace Agenda**.
+
+Si un pedido se cambió en los dos equipos, gana el cambio más reciente. Los pedidos eliminados también se eliminan en el otro equipo.
 
 ## 6. Respaldo general
 

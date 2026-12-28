@@ -1,10 +1,10 @@
 // sw.js — keeps The Palace Agenda working offline
-const VERSION = 'palace-v1.2.0';
+const VERSION = 'palace-v1.3.0';
 const INBOX = 'palace-inbox';
 const FILES = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
-  'js/app.js', 'js/db.js', 'js/storage.js', 'js/backup.js', 'js/sync.js', 'js/i18n.js',
-  'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm', 'vendor/jszip.min.js',
+  'js/app.js', 'js/db.js', 'js/storage.js', 'js/backup.js', 'js/sync.js', 'js/p2p.js', 'js/i18n.js',
+  'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm', 'vendor/jszip.min.js', 'vendor/qrcode.js', 'vendor/jsQR.min.js',
   'icons/ui.svg', 'icons/icon-32.png', 'icons/icon-48.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-192.png', 'icons/maskable-512.png',
   'fonts/baloo-2-latin-600-normal.woff2', 'fonts/baloo-2-latin-800-normal.woff2',

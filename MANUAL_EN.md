@@ -56,20 +56,20 @@ Tap any order to edit it, change its status (Pending, Finished, Delivered), **se
 
 ## 5. Sending orders to the other device (copy 2)
 
-No internet needed. The red number on **Send / receive** shows how many orders have no copy on the other device yet.
+Everything happens inside the app, with no internet and no files to look for. The red number on **Send / receive** shows how many orders have no copy on the other device yet.
 
-**Send**
-1. Tap **Send / receive → Send to the other device**.
-2. On the tablet choose **Quick Share** or **Bluetooth** and the other device. On a computer the file goes to *Downloads*: move it by USB, Bluetooth or Quick Share.
+**First**: both devices must be on the **same Wi‑Fi** (the shop's, even without internet), or one shares its **hotspot** (or **Bluetooth tethering**) and the other joins it.
 
-**Receive** (on the other device)
-- **Easiest on the tablet**: open the `palace-pedidos-….zip` file that arrived (from the notification or *Files → Downloads*), tap **Share** and choose **The Palace Agenda**. It is received by itself.
-- Or open the app → **Send / receive → Receive from the other device** and pick the file.
-- On a computer you can also **drag the file** onto the app window.
+**Connect**
+1. On the first device: **Send / receive → Show code**. A QR code appears.
+2. On the other device: **Send / receive → Scan code** and point the camera at the first device's code. It now shows its own code.
+3. On the first device tap **It scanned it: read its reply** and point the camera at the other device's code.
 
-**Reply**: after receiving, the app shows what arrived and a **Reply to the other device** button. Tap it and send that file back, so the first device confirms its copy 2 and gets your changes. When the red number disappears, everything is copied on both devices.
+The devices connect and pass orders **both ways**, with photos, and confirm copy 2. At the end both show **Done: both devices are up to date** with what was sent and received. Keep the app open on both until it finishes.
 
-If an order was changed on both devices, the most recent change wins. Deleted orders are also deleted on the other device. *More options* lets you rename this device or send all orders.
+If they don't connect: check they are on the same network and try again. If a device has no camera or there is no Wi‑Fi, use **More options → Send as a file** (Bluetooth, Quick Share or USB) and **Receive a file** on the other; on the tablet you can also open the file that arrived and **Share → The Palace Agenda**.
+
+If an order was changed on both devices, the most recent change wins. Deleted orders are also deleted on the other device.
 
 ## 6. General backup
 
