@@ -209,15 +209,6 @@ html.dark .err{color:#fca5a5}
 .sheet .lnk{display:block;margin:8px auto 0}
 @media (max-width:520px){.duo{grid-template-columns:1fr}.duo .bigopt{min-height:84px;flex-direction:row;align-items:center}}
 
-/* live connection */
-.livepill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:4px 12px;min-height:34px;background:#ffffff22;color:inherit;font:800 13px/1 Nunito,sans-serif;cursor:pointer;flex:none}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e44;animation:pulse 2s ease-in-out infinite;font-style:normal}
-@keyframes pulse{50%{box-shadow:0 0 0 6px #22c55e00}}
-.live-panel{border:2px solid var(--c-delivered);background:color-mix(in srgb,var(--c-delivered) 10%,var(--card));border-radius:16px;padding:12px 14px;margin:8px 0}
-.live-hd{display:flex;align-items:center;gap:10px;font:800 1.1em/1.2 "Baloo 2",sans-serif}
-.live-panel p{margin:6px 0}
-@media (max-width:520px){.livepill span{display:none}}
-
 /* reminder card */
 #rem{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;left:12px;margin-left:auto;z-index:35;width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:3px solid var(--acc);border-radius:18px;box-shadow:0 14px 40px #0005;padding:14px 14px 12px;animation:up .2s ease-out;max-height:70vh;overflow:auto}
 #rem h4{margin:0 0 6px;font:800 1.15em/1.15 "Baloo 2",sans-serif;display:flex;align-items:center;gap:8px}
