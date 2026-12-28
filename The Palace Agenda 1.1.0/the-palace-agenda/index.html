@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Palace Agenda</title>
+<meta name="description" content="Agenda de pedidos de tortas de El Palacio de la Hojuela">
+<meta name="theme-color" content="#5a3519">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen bg-warm">
+  <div class="top">
+    <button class="ib" id="helpB" data-say="help" aria-label="Ayuda"><svg class="i"><use href="icons/ui.svg#i-help"/></svg></button>
+    <h2></h2>
+    <button class="btn alt instB hide" id="installB"><svg class="i"><use href="icons/ui.svg#i-download"/></svg><span data-t="install">Instalar app</span></button>
+    <button class="ib" id="setB" data-say="settings" aria-label="Ajustes"><svg class="i"><use href="icons/ui.svg#i-gear"/></svg></button>
+  </div>
+  <div class="hero">
+    <svg class="crown" viewBox="18 22 164 108" aria-hidden="true">
+      <mask id="crownCut"><rect x="0" y="0" width="200" height="200" fill="#fff"/><rect x="60" y="100" width="80" height="7" rx="3.5" fill="#000"/></mask>
+      <g mask="url(#crownCut)">
+        <g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"><path d="M42 118 L38 68 L72 94 L100 50 L128 94 L162 68 L158 118 Z"/></g>
+        <g fill="currentColor"><circle cx="38" cy="60" r="10"/><circle cx="100" cy="40" r="11"/><circle cx="162" cy="60" r="10"/></g>
+      </g>
+    </svg>
+    <h1>EL PALACIO DE LA HOJUELA</h1>
+    <div class="rule"></div>
+    <p data-t="tagline">Pedidos de tortas, en orden y a tiempo</p>
+    <button class="btn go" id="openB" data-say="open"><span data-t="open">Abrir agenda</span> <kbd>Enter</kbd></button>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" class="screen hide">
+  <div class="top">
+    <button class="ib" id="homeB" data-say="home" aria-label="Inicio"><svg class="i"><use href="icons/ui.svg#i-back"/></svg></button>
+    <h2>EL PALACIO DE LA HOJUELA</h2>
+    <button class="ib" id="setB2" data-say="settings" aria-label="Ajustes"><svg class="i"><use href="icons/ui.svg#i-gear"/></svg></button>
+  </div>
+  <div class="body" id="agBody">
+    <div class="tog" role="tablist">
+      <button id="vList" class="on" role="tab" data-say="list"><svg class="i"><use href="icons/ui.svg#i-list"/></svg><span data-t="list">Lista</span> <kbd>L</kbd></button>
+      <button id="vCal" role="tab" data-say="agendaV"><svg class="i"><use href="icons/ui.svg#i-cal"/></svg><span data-t="agendaV">Agenda</span> <kbd>A</kbd></button>
+    </div>
+    <div id="listWrap">
+      <div class="side">
+        <div class="srch"><svg class="i"><use href="icons/ui.svg#i-search"/></svg><input id="q" type="search" autocomplete="off" aria-label="Buscar"></div>
+        <div class="chips" id="chips"></div>
+        <div class="flt">
+          <select id="fHour" aria-label="Hora"></select>
+          <select id="fFlavor" aria-label="Sabor"></select>
+          <select id="fSize" aria-label="Tamaño"></select>
+          <select id="fSort" aria-label="Ordenar"></select>
+        </div>
+      </div>
+      <div>
+        <div class="meta"><span id="count"></span><button class="lnk" id="clr"></button></div>
+        <div class="cards" id="list"></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn alt hide" id="moreB" data-t="more">Mostrar más</button></div>
+      </div>
+    </div>
+    <div id="calWrap" class="hide">
+      <div class="calP">
+        <div class="mh">
+          <button class="ib" id="prevM" aria-label="Mes anterior"><svg class="i"><use href="icons/ui.svg#i-back"/></svg></button>
+          <b id="mName"></b>
+          <button class="ib" id="nextM" aria-label="Mes siguiente"><svg class="i"><use href="icons/ui.svg#i-next"/></svg></button>
+        </div>
+        <button class="btn alt todayB" id="todayB" data-say="todayB"><svg class="i"><use href="icons/ui.svg#i-today"/></svg><span data-t="todayB">Ir a hoy</span> <kbd>T</kbd></button>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div><div class="cards" id="dayList"></div></div>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="newB" data-say="new"><svg class="i"><use href="icons/ui.svg#i-plus"/></svg><span data-t="new">Nuevo</span> <kbd>N</kbd></button>
+    <button class="btn alt" id="syncB" data-say="sync"><svg class="i"><use href="icons/ui.svg#i-sync"/></svg><span data-t="sync">Enviar / recibir</span></button>
+    <button class="btn alt" id="bkB" data-say="backup"><svg class="i"><use href="icons/ui.svg#i-save"/></svg><span data-t="backup">Respaldo</span></button>
+    <button class="btn alt" id="prB" data-say="print"><svg class="i"><use href="icons/ui.svg#i-print"/></svg><span data-t="print">Imprimir</span></button>
+  </div>
+</section>
+
+<div class="scrim hide" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="print"></div>
+<input type="file" id="fileIn" class="hide">
+
+<noscript>The Palace Agenda necesita JavaScript.</noscript>
+<script>
+/* Start-up check: if the app code does not start, explain why on screen. */
+(function () {
+  var started = false, errs = [];
+  window.__palaceStarted = function () { started = true; var b = document.getElementById('bootErr'); if (b) b.remove(); };
+  window.addEventListener('error', function (e) {
+    var src = e.target && (e.target.src || e.target.href);
+    errs.push(src ? 'no cargó / not loaded: ' + src.split('/').slice(-2).join('/') : (e.message || 'error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { errs.push(String(e.reason && (e.reason.message || e.reason))); });
+  function show(es, en, extra) {
+    if (started || document.getElementById('bootErr')) return;
+    var d = document.createElement('div');
+    d.id = 'bootErr';
+    d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:640px;margin:0 auto;background:#fff;color:#3a2414;border:3px solid #c2410c;border-radius:16px;padding:16px 18px;font:16px/1.45 system-ui,sans-serif;box-shadow:0 10px 30px #0005';
+    d.innerHTML = '<b style="font-size:18px">La app no pudo arrancar</b><p style="margin:6px 0">' + es + '</p><p style="margin:6px 0;color:#76563f">' + en + '</p>' + (extra ? '<p style="margin:6px 0;font:13px/1.4 monospace;word-break:break-all;color:#76563f">' + extra + '</p>' : '');
+    document.body.appendChild(d);
+  }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  setTimeout(function () {
+    if (started) return;
+    if (location.protocol === 'file:') {
+      show('Abriste <b>index.html</b> con doble clic desde la carpeta, y así el navegador bloquea la app. Ábrela desde la dirección <b>https://…github.io/…</b> que te dio GitHub Pages e instálala desde ahí.',
+        'You opened index.html from the folder. Open the https://…github.io/… address from GitHub Pages instead and install from there.');
+      return;
+    }
+    var need = ['js/app.js', 'js/db.js', 'js/storage.js', 'js/backup.js', 'js/sync.js', 'js/i18n.js', 'vendor/sql-wasm.js', 'vendor/sql-wasm.wasm', 'vendor/jszip.min.js', 'icons/ui.svg', 'manifest.webmanifest'];
+    Promise.all(need.map(function (p) {
+      return fetch(p, { cache: 'no-store' }).then(function (r) { return r.ok ? null : p; }).catch(function () { return p; });
+    })).then(function (missing) {
+      missing = missing.filter(Boolean);
+      if (missing.length) {
+        show('Faltan archivos en el sitio. Sube también las carpetas <b>js</b>, <b>vendor</b>, <b>icons</b> y <b>fonts</b>: en GitHub usa <b>Add file → Upload files</b> y <b>arrastra las carpetas</b> desde el explorador de archivos (el botón “choose your files” no sube carpetas).',
+          'Files are missing on the site. Upload the js, vendor, icons and fonts folders too by dragging them onto the GitHub upload page.',
+          'Faltan / missing: ' + esc(missing.join(', ')));
+      } else {
+        show('Este navegador no pudo iniciar la app. Actualiza <b>Google Chrome</b> o <b>Microsoft Edge</b> (Play Store o Configuración → Ayuda) y vuelve a abrirla.',
+          'This browser could not start the app. Update Google Chrome or Microsoft Edge and open it again.',
+          esc(errs.slice(0, 3).join(' · ') || navigator.userAgent));
+      }
+    });
+  }, 6000);
+})();
+</script>
+<script src="vendor/sql-wasm.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
